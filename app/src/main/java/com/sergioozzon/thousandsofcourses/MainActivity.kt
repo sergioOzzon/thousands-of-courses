@@ -2,38 +2,51 @@ package com.sergioozzon.thousandsofcourses
 
 import android.os.Bundle
 import android.view.View
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.navOptions
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.sergioozzon.thousandsofcourses.ui.auth.AuthFragment
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
+    private lateinit var navHostFragment: NavHostFragment
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        val navHostFragment = supportFragmentManager
+        navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
-        findViewById<BottomNavigationView>(R.id.bottomNavigation)
-            .setupWithNavController(navHostFragment.navController)
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+        bottomNavigation.setupWithNavController(navHostFragment.navController)
+        navHostFragment.navController.addOnDestinationChangedListener { _, destination, _ ->
+            bottomNavigation.visibility = if (destination.id == R.id.AuthFragment) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
         }
-
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-        @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-                        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-                        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                )
     }
+
+    override fun onAuthSuccess() {
+        navHostFragment.navController.navigate(
+            R.id.CoursesFragment,
+            null,
+            navOptions {
+                popUpTo(R.id.AuthFragment) {
+                    inclusive = true
+                }
+                launchSingleTop = true
+            }
+        )
+    }
+
 }

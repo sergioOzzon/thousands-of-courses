@@ -11,6 +11,8 @@
     <string name="auth_screen_signup_hint">Нету аккаунта?</string>
     <string name="auth_screen_signup">Регистрация</string>
     <string name="auth_screen_forgot_password">Забыл пароль</string>
+    <string name="auth_screen_vk_content_description">Войти через ВКонтакте</string>
+    <string name="auth_screen_odnoklassniki_content_description">Войти через Одноклассники</string>
 
     <!-- Common Navigation -->
     <string name="navigation_main">Главная</string>

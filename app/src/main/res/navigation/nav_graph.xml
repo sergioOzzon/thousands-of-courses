@@ -3,7 +3,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/CoursesFragment">
+    app:startDestination="@id/AuthFragment">
+
+    <fragment
+        android:id="@+id/AuthFragment"
+        android:name="com.sergioozzon.thousandsofcourses.ui.auth.AuthFragment"
+        android:label="@string/auth_screen_title"
+        tools:layout="@layout/fragment_auth" />
 
     <fragment
         android:id="@+id/CoursesFragment"

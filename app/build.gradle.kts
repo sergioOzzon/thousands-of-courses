@@ -44,6 +44,7 @@ dependencies {
     implementation(project(":core-ui"))
     implementation(project(":core-network"))
     implementation(project(":data"))
+    implementation(project(":feature-auth"))
     implementation(project(":feature-courses"))
     implementation(project(":feature-favorites"))
     implementation(project(":feature-profile"))
