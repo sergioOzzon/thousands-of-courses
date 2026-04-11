@@ -1,3 +1,49 @@
 <resources>
-    <string name="app_name">Thousands of courses</string>
+    <string name="app_name">Тысячи курсов</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_screen_title">Вход</string>
+    <string name="auth_screen_email_input">Email</string>
+    <string name="auth_screen_email_placeholder">example@gmail.com</string>
+    <string name="auth_screen_password_input">Пароль</string>
+    <string name="auth_screen_password_placeholder">Введите пароль</string>
+    <string name="auth_screen_auth_button">Вход</string>
+    <string name="auth_screen_signup_hint">Нету аккаунта?</string>
+    <string name="auth_screen_signup">Регистрация</string>
+    <string name="auth_screen_forgot_password">Забыл пароль</string>
+
+    <!-- Common Navigation -->
+    <string name="navigation_main">Главная</string>
+    <string name="navigation_favorites">Избранное</string>
+    <string name="navigation_account">Аккаунт</string>
+
+    <!-- Courses Screen -->
+    <string name="courses_screen_search_hint">Search courses…</string>
+    <string name="courses_screen_sort_by_date">По дате добавления</string>
+    <string name="courses_screen_tab_main">Главная</string>
+    <string name="courses_screen_tab_favorites">Избранное</string>
+    <string name="courses_screen_tab_account">Аккаунт</string>
+    <string name="courses_screen_filter_content_description">Фильтр курсов</string>
+    <string name="courses_screen_bookmark_content_description">Добавить курс в избранное</string>
+    <string name="courses_screen_details">Подробнее</string>
+
+    <!-- Course Details Screen -->
+    <string name="course_details_screen_author_label">Автор</string>
+    <string name="course_details_screen_start_course">Начать курс</string>
+    <string name="course_details_screen_open_platform">Перейти на платформу</string>
+    <string name="course_details_screen_about_title">О курсе</string>
+    <string name="course_details_screen_back_content_description">Назад</string>
+    <string name="course_details_screen_bookmark_content_description">Добавить курс в избранное</string>
+
+    <!-- Favorites Screen -->
+    <string name="favorites_screen_title">Избранное</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_screen_title">Профиль</string>
+    <string name="profile_screen_support">Написать в поддержку</string>
+    <string name="profile_screen_settings">Настройки</string>
+    <string name="profile_screen_logout">Выйти из аккаунта</string>
+    <string name="profile_screen_my_courses">Ваши курсы</string>
+    <string name="profile_screen_lessons_count">%1$d/%2$d уроков</string>
+
 </resources>
