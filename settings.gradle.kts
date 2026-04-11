@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.project
+
 pluginManagement {
     repositories {
         google {
@@ -27,10 +29,14 @@ include(":app")
 include(":core")
 include(":core-network")
 include(":core-ui")
+include(":data")
+include(":domain")
 include(":feature-courses")
 
 
 project(":core").projectDir = File("modules/core")
 project(":core-ui").projectDir = File("modules/core-ui")
 project(":core-network").projectDir = File("modules/core-network")
+project(":data").projectDir = File("modules/data")
+project(":domain").projectDir = File("modules/domain")
 project(":feature-courses").projectDir = File("modules/feature-courses")

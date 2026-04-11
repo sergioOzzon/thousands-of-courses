@@ -38,7 +38,8 @@ android {
 dependencies {
 
     implementation(project(":core-ui"))
-    implementation(project(":core-network"))
+    implementation(project(":data"))
+    implementation(project(":domain"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -53,5 +54,6 @@ dependencies {
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
+    implementation(libs.koin.android)
     implementation(libs.koin.core.viewmodel)
 }

@@ -43,6 +43,7 @@ dependencies {
 
     implementation(project(":core-ui"))
     implementation(project(":core-network"))
+    implementation(project(":data"))
     implementation(project(":feature-courses"))
 
     implementation(libs.androidx.core.ktx)
@@ -54,6 +55,7 @@ dependencies {
     //koin
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
+    implementation(libs.koin.android)
     //navigation
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
