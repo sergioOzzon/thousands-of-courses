@@ -26,8 +26,11 @@ rootProject.name = "Thousands of courses"
 include(":app")
 include(":core")
 include(":core-network")
+include(":core-ui")
+include(":feature-courses")
 
 
 project(":core").projectDir = File("modules/core")
+project(":core-ui").projectDir = File("modules/core-ui")
 project(":core-network").projectDir = File("modules/core-network")
- 
+project(":feature-courses").projectDir = File("modules/feature-courses")

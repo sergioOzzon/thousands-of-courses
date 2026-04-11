@@ -2,6 +2,9 @@ package com.sergioozzon.thousandsofcourses
 
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
+import com.sergioozzon.thousandsofcourses.di.appModule
+import com.sergioozzon.thousandsofcourses.di.coursesModule
+import com.sergioozzon.thousandsofcourses.di.networkModule
 import org.koin.core.context.startKoin
 
 class ThousandsOfCoursesApplication : Application() {
@@ -11,7 +14,11 @@ class ThousandsOfCoursesApplication : Application() {
         super.onCreate()
 
         startKoin {
-            modules()
+            modules(
+                appModule,
+                networkModule,
+                coursesModule
+            )
         }
 
     }
