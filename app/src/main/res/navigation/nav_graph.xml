@@ -8,8 +8,18 @@
     <fragment
         android:id="@+id/CoursesFragment"
         android:name="com.sergioozzon.thousandsofcourses.ui.courses.CoursesFragment"
-        android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_courses">
+        android:label="@string/navigation_main"
+        tools:layout="@layout/fragment_courses" />
 
-    </fragment>
+    <fragment
+        android:id="@+id/FavoritesFragment"
+        android:name="com.sergioozzon.thousandsofcourses.ui.favorites.FavoritesFragment"
+        android:label="@string/navigation_favorites"
+        tools:layout="@layout/fragment_favorites" />
+
+    <fragment
+        android:id="@+id/ProfileFragment"
+        android:name="com.sergioozzon.thousandsofcourses.ui.profile.ProfileFragment"
+        android:label="@string/navigation_account"
+        tools:layout="@layout/fragment_profile" />
 </navigation>

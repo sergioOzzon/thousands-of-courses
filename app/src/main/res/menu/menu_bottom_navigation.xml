@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@id/CoursesFragment"
+        android:icon="@drawable/ic_tab_home"
+        android:title="@string/navigation_main" />
+
+    <item
+        android:id="@id/FavoritesFragment"
+        android:icon="@drawable/ic_tab_favorites"
+        android:title="@string/navigation_favorites" />
+
+    <item
+        android:id="@id/ProfileFragment"
+        android:icon="@drawable/ic_tab_profile"
+        android:title="@string/navigation_account" />
+
+</menu>
