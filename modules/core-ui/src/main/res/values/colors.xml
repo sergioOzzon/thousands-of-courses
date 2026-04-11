@@ -3,6 +3,10 @@
     <color name="primary">#12B956</color>
     <color name="secondary">#24252A</color>
     <color name="background">#151515</color>
+    <color name="surface">#24252A</color>
+    <color name="bottom_navigation_container">#24252A</color>
+    <color name="bottom_navigation_active_indicator">#32333A</color>
+    <color name="bottom_navigation_inactive">#FFFFFF</color>
     <color name="textPrimary">#FFFFFF</color>
     <color name="textSecondary">#F2F2F3</color>
     <color name="onBackground">#FFFFFF</color>
