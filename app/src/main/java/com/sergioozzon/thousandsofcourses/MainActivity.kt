@@ -2,13 +2,11 @@ package com.sergioozzon.thousandsofcourses
 
 import android.os.Bundle
 import android.view.View
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.navOptions
 import androidx.navigation.ui.setupWithNavController
@@ -22,6 +20,7 @@ class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        applySystemInsets()
 
         navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
@@ -47,6 +46,18 @@ class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
                 launchSingleTop = true
             }
         )
+    }
+
+    private fun applySystemInsets() {
+        val main = findViewById<View>(R.id.main)
+        ViewCompat.setOnApplyWindowInsetsListener(main) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.updatePadding(
+                top = systemBars.top,
+                bottom = systemBars.bottom
+            )
+            insets
+        }
     }
 
 }

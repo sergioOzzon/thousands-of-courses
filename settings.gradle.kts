@@ -26,7 +26,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "Thousands of courses"
 include(":app")
-include(":core")
 include(":core-network")
 include(":core-ui")
 include(":data")
@@ -36,8 +35,6 @@ include(":feature-courses")
 include(":feature-favorites")
 include(":feature-profile")
 
-
-project(":core").projectDir = File("modules/core")
 project(":core-ui").projectDir = File("modules/core-ui")
 project(":core-network").projectDir = File("modules/core-network")
 project(":data").projectDir = File("modules/data")

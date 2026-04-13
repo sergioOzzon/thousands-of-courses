@@ -23,11 +23,11 @@ data class CourseItem(
     override val viewType: Int = VIEW_TYPE
 
     override fun <T : Item> areItemsTheSame(newItem: T): Boolean {
-        return newItem is CourseItem
+        return newItem is CourseItem && id == newItem.id
     }
 
     override fun <T : Item> areContentsTheSame(newItem: T): Boolean {
-        return true
+        return newItem is CourseItem && this == newItem
     }
 }
 

@@ -1,9 +1,11 @@
 package com.sergioozzon.thousandsofcourses
 
+import androidx.core.view.isVisible
 import com.hannesdorfmann.adapterdelegates4.dsl.adapterDelegateViewBinding
 import com.sergioozzon.thousandsofcourses.base.Item
 import com.sergioozzon.thousandsofcourses.core.ui.R
 import com.sergioozzon.thousandsofcourses.core.ui.databinding.ItemCourseBinding
+import com.sergioozzon.thousandsofcourses.extensions.toCourseDateFormat
 import com.sergioozzon.thousandsofcourses.item.CourseItem
 
 fun courseItemAdapterDelegate(
@@ -16,13 +18,11 @@ fun courseItemAdapterDelegate(
             root.setOnClickListener { callback.invoke(item.id) }
 
             courseFavoriteIcon.setImageResource(
-                if (item.hasLike ?: false)
-                    R.drawable.ic_favorite_filled
+                if (item.hasLike ?: false) R.drawable.ic_favorite_filled
                 else R.drawable.ic_favorite_outline
             )
             courseFavoriteIcon.setColorFilter(
-                if (item.hasLike ?: false)
-                    getColor(R.color.primary)
+                if (item.hasLike ?: false) getColor(R.color.primary)
                 else getColor(R.color.onBackground)
             )
 
@@ -30,13 +30,19 @@ fun courseItemAdapterDelegate(
 
             rating.text = item.rate
 
-            courseDate.text = item.startDate
+            item.startDate?.let {
+                courseDate.text = it.toCourseDateFormat()
+            } ?: {
+                courseDate.isVisible = false
+            }
 
             courseTitle.text = item.title
 
             courseDescription.text = item.text
 
-            coursePrice.text = item.price
+            item.price?.let {
+                coursePrice.text = getString(R.string.courses_screen_price, it)
+            }
 
             //TODO for test viewing course cover from resources
             courseCover.setImageResource(

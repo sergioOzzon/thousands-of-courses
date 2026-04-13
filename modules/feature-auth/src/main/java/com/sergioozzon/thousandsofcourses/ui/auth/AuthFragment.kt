@@ -1,7 +1,6 @@
 package com.sergioozzon.thousandsofcourses.ui.auth
 
 import android.os.Bundle
-import android.util.Patterns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,9 +9,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.sergioozzon.thousandsofcourses.feature.auth.databinding.FragmentAuthBinding
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
+import com.sergioozzon.thousandsofcourses.utils.constants.OK_URL
+import com.sergioozzon.thousandsofcourses.utils.constants.VK_URL
+import com.sergioozzon.thousandsofcourses.utils.openInWeb
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -27,11 +26,6 @@ class AuthFragment : Fragment() {
     }
 
     private lateinit var binding: FragmentAuthBinding
-
-    private val _isEmailValidState = MutableStateFlow(false)
-    private val isEmailValidState = _isEmailValidState.asStateFlow()
-    private val _isPasswordValidState = MutableStateFlow(false)
-    private val isPasswordValidState = _isPasswordValidState.asStateFlow()
 
     private val viewModel: AuthViewModel by viewModels()
 
@@ -52,31 +46,24 @@ class AuthFragment : Fragment() {
                 (activity as? AuthNavigator)?.onAuthSuccess()
             }
             emailInput.doOnTextChanged { text, _, _, _ ->
-                _isEmailValidState.value = checkEmailValid(text?.toString())
+                viewModel.checkEmail(text.toString())
             }
             passwordInput.doOnTextChanged { text, _, _, _ ->
-                _isPasswordValidState.value = !text.isNullOrBlank()
+                viewModel.checkPassword(text.toString())
             }
 
             vkButton.setOnClickListener {
-                //TODO open browser
+                openInWeb(requireContext(), VK_URL)
             }
             odnoklassnikiButton.setOnClickListener {
-                //TODO open browser
+                openInWeb(requireContext(), OK_URL)
             }
         }
 
-        isEmailValidState
-            .combine(isPasswordValidState) { isEmailValid, isPasswordValid ->
-                isEmailValid && isPasswordValid
-            }.onEach {
-                binding.authButton.isEnabled = it
-            }.launchIn(viewLifecycleOwner.lifecycleScope)
+        viewModel.isCredsValid
+            .onEach { binding.authButton.isEnabled = it }
+            .launchIn(viewLifecycleOwner.lifecycleScope)
 
 
-    }
-
-    private fun checkEmailValid(email: String?): Boolean {
-        return !email.isNullOrBlank() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 }

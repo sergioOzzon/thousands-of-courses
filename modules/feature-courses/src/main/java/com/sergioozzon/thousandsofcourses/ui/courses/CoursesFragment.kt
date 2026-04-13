@@ -16,7 +16,6 @@ import com.sergioozzon.thousandsofcourses.item.CourseItem
 import com.sergioozzon.thousandsofcourses.item.toItem
 import com.sergioozzon.thousandsofcourses.itemDecorations.ItemOffsetsDecorator
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import kotlin.getValue
 
 class CoursesFragment : Fragment() {
 
@@ -39,10 +38,8 @@ class CoursesFragment : Fragment() {
     private val coursesAdapter by lazy(LazyThreadSafetyMode.NONE) {
         val delegatesManager = AdapterDelegatesManager<List<Item>>().apply {
             addDelegate(
-                CourseItem.VIEW_TYPE,
-                courseItemAdapterDelegate(
-                    courseClickCallback,
-                    courseFavoriteClickCallback
+                CourseItem.VIEW_TYPE, courseItemAdapterDelegate(
+                    courseClickCallback, courseFavoriteClickCallback
                 )
             )
         }
@@ -65,15 +62,19 @@ class CoursesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.coursesList.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            adapter = coursesAdapter
-            addItemDecoration(ItemOffsetsDecorator())
-        }
-
         viewModel.courses.observe(viewLifecycleOwner) {
             coursesAdapter.items = it.map { item -> item.toItem() }
         }
-    }
 
+        with(binding) {
+            with(coursesList) {
+                layoutManager = LinearLayoutManager(requireContext())
+                adapter = coursesAdapter
+                addItemDecoration(ItemOffsetsDecorator())
+            }
+            sort.setOnClickListener {
+                viewModel.sortCoursesByDate()
+            }
+        }
+    }
 }

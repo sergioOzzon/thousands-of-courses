@@ -28,6 +28,7 @@
     <string name="courses_screen_filter_content_description">Фильтр курсов</string>
     <string name="courses_screen_bookmark_content_description">Добавить курс в избранное</string>
     <string name="courses_screen_details">Подробнее</string>
+    <string name="courses_screen_price">%1$s ₽</string>
 
     <!-- Course Details Screen -->
     <string name="course_details_screen_author_label">Автор</string>

@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sergioozzon.data.GetCoursesUseCase
 import com.sergioozzon.domain.courses.CourseDTO
+import com.sergioozzon.thousandsofcourses.extensions.toTimestampMillis
 import kotlinx.coroutines.launch
 
 class CoursesViewModel(
@@ -17,7 +18,7 @@ class CoursesViewModel(
     private val _courses: MutableLiveData<List<CourseDTO>> = MutableLiveData()
     val courses: LiveData<List<CourseDTO>> = _courses
 
-    override fun onResume(owner: LifecycleOwner) {
+    override fun onStart(owner: LifecycleOwner) {
 
         viewModelScope.launch {
             val data = getCoursesUseCase.invoke()
@@ -26,9 +27,20 @@ class CoursesViewModel(
                     _courses.value = it
                 }
                 .onFailure {
-                    //TODO add error handler
+                    //TODO add error handler if needed
                 }
         }
+    }
+
+    fun sortCoursesByDate() {
+        val sortedCourses = courses.value?.sortedByDescending {
+            it.publishDate?.toTimestampMillis()
+        }
+        _courses.value = sortedCourses ?: emptyList()
+    }
+
+    fun toggleFavorite(itemId: Int) {
+
     }
 
 
