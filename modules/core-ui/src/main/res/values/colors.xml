@@ -13,4 +13,5 @@
     <color name="vk_button_background">#2683ED</color>
     <color name="odnoclassniki_button_start_background">#F98509</color>
     <color name="odnoclassniki_button_end_background">#F95D00</color>
+    <color name="course_favorite_toggle_bg">#4D32333A</color>
 </resources>

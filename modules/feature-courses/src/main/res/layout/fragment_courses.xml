@@ -1,14 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/courses_fragment"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     tools:context=".ui.courses.CoursesFragment">
 
     <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/background" />
+        android:id="@+id/search"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_course_search"
+        app:layout_constraintEnd_toStartOf="@id/filter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:drawablePadding="16dp"
+            android:maxLines="1"
+            android:paddingHorizontal="16dp"
+            android:text="@string/courses_screen_search_hint"
+            android:textColor="@color/textHint"
+            app:drawableStartCompat="@drawable/ic_search"
+            app:drawableTint="@color/textPrimary"
+            tools:drawableStart="@drawable/ic_search"
+            tools:drawableTint="@color/textPrimary" />
+
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/filter"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_course_search"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_course_search"
+            android:src="@drawable/ic_filter"
+            app:tint="@color/onBackground"
+            tools:ignore="ContentDescription"
+            tools:tint="@color/onBackground" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/sort"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:drawablePadding="4dp"
+        android:maxLines="1"
+        android:text="@string/courses_screen_sort_by_date"
+        android:textColor="@color/primary"
+        android:textStyle="bold"
+        app:drawableEndCompat="@drawable/ic_sort"
+        app:drawableTint="@color/primary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filter"
+        tools:drawableEnd="@drawable/ic_sort"
+        tools:drawableTint="@color/primary" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/courses_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingTop="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sort"
+        tools:listitem="@layout/item_course" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

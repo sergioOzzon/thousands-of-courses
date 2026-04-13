@@ -9,4 +9,5 @@ data class CourseDTO(
     val startDate: String?,
     val hasLike: Boolean?,
     val publishDate: String?,
+    val courseCoverResId: Int?,
 )

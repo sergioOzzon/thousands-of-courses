@@ -5,8 +5,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.sergioozzon.thousandsofcourses.feature.courses.R
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.hannesdorfmann.adapterdelegates4.AdapterDelegatesManager
+import com.hannesdorfmann.adapterdelegates4.AsyncListDifferDelegationAdapter
+import com.sergioozzon.thousandsofcourses.base.CommonDiffUtilCallback
+import com.sergioozzon.thousandsofcourses.base.Item
+import com.sergioozzon.thousandsofcourses.courseItemAdapterDelegate
+import com.sergioozzon.thousandsofcourses.feature.courses.databinding.FragmentCoursesBinding
+import com.sergioozzon.thousandsofcourses.item.CourseItem
+import com.sergioozzon.thousandsofcourses.item.toItem
+import com.sergioozzon.thousandsofcourses.itemDecorations.ItemOffsetsDecorator
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import kotlin.getValue
 
 class CoursesFragment : Fragment() {
 
@@ -15,6 +25,29 @@ class CoursesFragment : Fragment() {
     }
 
     private val viewModel: CoursesViewModel by viewModel()
+
+    private lateinit var binding: FragmentCoursesBinding
+
+    private val courseClickCallback: (Int) -> Unit = {
+
+    }
+
+    private val courseFavoriteClickCallback: (Int) -> Unit = {
+
+    }
+
+    private val coursesAdapter by lazy(LazyThreadSafetyMode.NONE) {
+        val delegatesManager = AdapterDelegatesManager<List<Item>>().apply {
+            addDelegate(
+                CourseItem.VIEW_TYPE,
+                courseItemAdapterDelegate(
+                    courseClickCallback,
+                    courseFavoriteClickCallback
+                )
+            )
+        }
+        AsyncListDifferDelegationAdapter(CommonDiffUtilCallback, delegatesManager)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,7 +58,22 @@ class CoursesFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        return inflater.inflate(R.layout.fragment_courses, container, false)
+        binding = FragmentCoursesBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.coursesList.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = coursesAdapter
+            addItemDecoration(ItemOffsetsDecorator())
+        }
+
+        viewModel.courses.observe(viewLifecycleOwner) {
+            coursesAdapter.items = it.map { item -> item.toItem() }
+        }
     }
 
 }

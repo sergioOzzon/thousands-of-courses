@@ -17,6 +17,7 @@ internal fun CourseResponseBody.toDTO(): CourseDTO? {
             startDate = startDate,
             hasLike = hasLike,
             publishDate = publishDate,
+            courseCoverResId = null
         )
     }
 }
