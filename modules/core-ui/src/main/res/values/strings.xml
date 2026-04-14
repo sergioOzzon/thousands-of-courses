@@ -35,8 +35,7 @@
     <string name="course_details_screen_start_course">Начать курс</string>
     <string name="course_details_screen_open_platform">Перейти на платформу</string>
     <string name="course_details_screen_about_title">О курсе</string>
-    <string name="course_details_screen_back_content_description">Назад</string>
-    <string name="course_details_screen_bookmark_content_description">Добавить курс в избранное</string>
+    <string name="course_details_screen_author_sample">Merion Academy</string>
 
     <!-- Favorites Screen -->
     <string name="favorites_screen_title">Избранное</string>

@@ -11,6 +11,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.navOptions
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.sergioozzon.thousandsofcourses.feature.courses.R.id
 import com.sergioozzon.thousandsofcourses.ui.auth.AuthFragment
 
 class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
@@ -22,8 +23,8 @@ class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
         setContentView(R.layout.activity_main)
         applySystemInsets()
 
-        navHostFragment = supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.setupWithNavController(navHostFragment.navController)
         navHostFragment.navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -37,15 +38,12 @@ class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
 
     override fun onAuthSuccess() {
         navHostFragment.navController.navigate(
-            R.id.CoursesFragment,
-            null,
-            navOptions {
+            id.courses_nav_graph, null, navOptions {
                 popUpTo(R.id.AuthFragment) {
                     inclusive = true
                 }
                 launchSingleTop = true
-            }
-        )
+            })
     }
 
     private fun applySystemInsets() {
@@ -53,8 +51,7 @@ class MainActivity : AppCompatActivity(), AuthFragment.AuthNavigator {
         ViewCompat.setOnApplyWindowInsetsListener(main) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             view.updatePadding(
-                top = systemBars.top,
-                bottom = systemBars.bottom
+                top = systemBars.top, bottom = systemBars.bottom
             )
             insets
         }

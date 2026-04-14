@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/courses_nav_graph"
+    app:startDestination="@id/CoursesFragment">
+
+    <fragment
+        android:id="@+id/CoursesFragment"
+        android:name="com.sergioozzon.thousandsofcourses.ui.courses.CoursesFragment"
+        android:label="@string/navigation_main"
+        tools:layout="@layout/fragment_courses">
+
+        <action
+            android:id="@+id/CoursesFragmentToCourseDetailsFragment"
+            app:destination="@id/CourseDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/CourseDetailsFragment"
+        android:name="com.sergioozzon.thousandsofcourses.ui.courseDetails.CourseDetailsFragment"
+        android:label="@string/navigation_main"
+        tools:layout="@layout/fragment_course_details" />
+</navigation>

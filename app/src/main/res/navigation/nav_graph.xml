@@ -5,6 +5,10 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/AuthFragment">
 
+    <include app:graph="@navigation/courses_navigation" />
+    <!--    <include app:graph="@navigation/favorites_navigation" />-->
+    <!--    <include app:graph="@navigation/profile_navigation" />-->
+
     <fragment
         android:id="@+id/AuthFragment"
         android:name="com.sergioozzon.thousandsofcourses.ui.auth.AuthFragment"
@@ -12,10 +16,10 @@
         tools:layout="@layout/fragment_auth" />
 
     <fragment
-        android:id="@+id/CoursesFragment"
-        android:name="com.sergioozzon.thousandsofcourses.ui.courses.CoursesFragment"
+        android:id="@+id/CourseDetailsFragment"
+        android:name="com.sergioozzon.thousandsofcourses.ui.courseDetails.CourseDetailsFragment"
         android:label="@string/navigation_main"
-        tools:layout="@layout/fragment_courses" />
+        tools:layout="@layout/fragment_course_details" />
 
     <fragment
         android:id="@+id/FavoritesFragment"
@@ -28,4 +32,5 @@
         android:name="com.sergioozzon.thousandsofcourses.ui.profile.ProfileFragment"
         android:label="@string/navigation_account"
         tools:layout="@layout/fragment_profile" />
+
 </navigation>

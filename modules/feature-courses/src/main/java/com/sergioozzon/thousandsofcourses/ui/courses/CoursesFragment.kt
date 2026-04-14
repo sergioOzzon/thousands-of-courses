@@ -5,12 +5,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.hannesdorfmann.adapterdelegates4.AdapterDelegatesManager
 import com.hannesdorfmann.adapterdelegates4.AsyncListDifferDelegationAdapter
 import com.sergioozzon.thousandsofcourses.base.CommonDiffUtilCallback
 import com.sergioozzon.thousandsofcourses.base.Item
 import com.sergioozzon.thousandsofcourses.courseItemAdapterDelegate
+import com.sergioozzon.thousandsofcourses.feature.courses.R
 import com.sergioozzon.thousandsofcourses.feature.courses.databinding.FragmentCoursesBinding
 import com.sergioozzon.thousandsofcourses.item.CourseItem
 import com.sergioozzon.thousandsofcourses.item.toItem
@@ -28,11 +31,11 @@ class CoursesFragment : Fragment() {
     private lateinit var binding: FragmentCoursesBinding
 
     private val courseClickCallback: (Int) -> Unit = {
-
+        findNavController().navigate(R.id.CourseDetailsFragment)
     }
 
     private val courseFavoriteClickCallback: (Int) -> Unit = {
-
+        viewModel.toggleFavorite(it)
     }
 
     private val coursesAdapter by lazy(LazyThreadSafetyMode.NONE) {
