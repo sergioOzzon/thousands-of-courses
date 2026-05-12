@@ -21,10 +21,6 @@ class AuthFragment : Fragment() {
         fun onAuthSuccess()
     }
 
-    companion object {
-        fun newInstance() = AuthFragment()
-    }
-
     private lateinit var binding: FragmentAuthBinding
 
     private val viewModel: AuthViewModel by viewModels()
